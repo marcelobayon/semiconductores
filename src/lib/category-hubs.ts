@@ -287,6 +287,92 @@ export const categoryHubs: CategoryHub[] = [
     publishedAt: "2026-11-28",
     lastReviewedAt: "2026-11-28",
   },
+  {
+    key: "mlcc",
+    slug: { en: "mlcc", es: "mlcc" },
+    catalogCategorySlug: "capacitors",
+    title: {
+      en: "MLCC Ceramic Capacitors — Selection Guide & Components",
+      es: "Capacitores Cerámicos MLCC — Guía de Selección y Componentes",
+    },
+    description: {
+      en: "What a multilayer ceramic capacitor (MLCC) is, dielectric classes (C0G/NP0, X7R, X5R, Y5V), why real in-circuit capacitance drops under DC bias, temperature, and aging, how to choose one, and MLCC components you can look up and source.",
+      es: "Qué es un capacitor cerámico multicapa (MLCC), las clases de dieléctrico (C0G/NP0, X7R, X5R, Y5V), por qué la capacitancia real en circuito cae con la tensión DC, la temperatura y el envejecimiento, cómo elegir uno y componentes MLCC que puedes consultar y abastecer.",
+    },
+    h1: { en: "MLCC Ceramic Capacitors", es: "Capacitores Cerámicos MLCC" },
+    intro: {
+      en: "A multilayer ceramic capacitor (MLCC) is the most widely used capacitor in modern electronics — tiny, inexpensive, and with very low parasitic resistance and inductance. It is built from many thin ceramic dielectric layers stacked between interleaved electrodes. The catch most newcomers miss: the capacitance printed on the part is a nominal value, and the capacitance you actually get in a circuit can be far lower once DC voltage, temperature, and aging are accounted for. This hub explains the dielectric classes, the parameters that decide which MLCC to use, and links to MLCC components, a cross-reference tool, and a sourcing request.",
+      es: "Un capacitor cerámico multicapa (MLCC) es el capacitor más usado en la electrónica moderna — diminuto, económico y con resistencia e inductancia parásitas muy bajas. Se construye con muchas capas delgadas de dieléctrico cerámico apiladas entre electrodos intercalados. El detalle que muchos pasan por alto: la capacitancia impresa en la pieza es un valor nominal, y la capacitancia que realmente obtienes en un circuito puede ser mucho menor una vez considerados la tensión DC, la temperatura y el envejecimiento. Este centro explica las clases de dieléctrico, los parámetros que deciden qué MLCC usar, y enlaza a componentes MLCC, una herramienta de referencia cruzada y una solicitud de abastecimiento.",
+    },
+    overview: [
+      {
+        heading: { en: "What an MLCC is", es: "Qué es un MLCC" },
+        body: {
+          en: "An MLCC is a monolithic block of alternating ceramic dielectric and metal electrode layers, co-fired into a single chip and terminated at both ends. Stacking many layers in parallel packs a large capacitance into a very small volume. MLCCs are non-polarized, cheap, and have very low equivalent series resistance (ESR) and inductance (ESL), which makes them the default choice for decoupling and high-frequency filtering. Their main limitation is that the ceramic itself is brittle and, for the high-capacitance types, electrically unstable.",
+          es: "Un MLCC es un bloque monolítico de capas alternas de dieléctrico cerámico y electrodos metálicos, cocidas juntas en un solo chip y terminadas en ambos extremos. Apilar muchas capas en paralelo concentra una gran capacitancia en un volumen muy pequeño. Los MLCC no son polarizados, son baratos y tienen una resistencia (ESR) e inductancia (ESL) en serie equivalentes muy bajas, lo que los convierte en la opción por defecto para desacoplo y filtrado de alta frecuencia. Su principal limitación es que el cerámico en sí es frágil y, en los tipos de alta capacitancia, eléctricamente inestable.",
+        },
+      },
+      {
+        heading: { en: "Dielectric classes: the one thing to understand first", es: "Clases de dieléctrico: lo primero que hay que entender" },
+        body: {
+          en: "MLCCs split into classes by their ceramic. Class I (C0G, also called NP0, and U2J) is temperature-compensating and ultra-stable, with low loss — but low capacitance for its size. Class II (X7R, X5R) uses a high-permittivity ferroelectric ceramic that packs far more capacitance into the same case, at the cost of stability. Class III (Y5V, Z5U) packs the most of all and is the least stable. The three-character code decodes the temperature behavior: the first character is the low-temperature limit, the second the high-temperature limit, and the third the allowed capacitance change across that range — so X7R means roughly a 15 percent change from -55 to +125 degrees Celsius, while C0G drifts only about 30 parts per million per degree.",
+          es: "Los MLCC se dividen en clases según su cerámica. La Clase I (C0G, también llamada NP0, y U2J) es compensadora de temperatura y ultraestable, con baja pérdida — pero poca capacitancia para su tamaño. La Clase II (X7R, X5R) usa una cerámica ferroeléctrica de alta permitividad que concentra mucha más capacitancia en el mismo encapsulado, a costa de la estabilidad. La Clase III (Y5V, Z5U) concentra la mayor cantidad de todas y es la menos estable. El código de tres caracteres descifra el comportamiento con la temperatura: el primer carácter es el límite de temperatura baja, el segundo el de temperatura alta y el tercero el cambio de capacitancia permitido en ese rango — así X7R significa aproximadamente un 15 por ciento de cambio de -55 a +125 grados Celsius, mientras que C0G solo deriva unas 30 partes por millón por grado.",
+        },
+      },
+      {
+        heading: { en: "Why real capacitance is less than the nameplate", es: "Por qué la capacitancia real es menor que la nominal" },
+        body: {
+          en: "The high-permittivity Class II and III ceramics lose capacitance when a DC voltage is applied — the DC bias characteristic. A Class II part operated near its rated voltage can deliver well under half of its nominal value, and the effect is worse in smaller case sizes. The same ceramics also drift with temperature and age: aging is a slow, logarithmic loss of capacitance over time, steepest in the first hours after the part cools from soldering, and it resets each time the part is reheated. Class I (C0G) shows none of this DC-bias behavior and effectively does not age. The practical rule: never trust the printed value for a Class II part — read the manufacturer's DC-bias and temperature curves at your actual voltage and temperature.",
+          es: "Las cerámicas de alta permitividad de Clase II y III pierden capacitancia cuando se les aplica una tensión DC — la característica de polarización DC. Una pieza de Clase II operada cerca de su tensión nominal puede entregar bastante menos de la mitad de su valor nominal, y el efecto es peor en encapsulados más pequeños. Esas mismas cerámicas también derivan con la temperatura y envejecen: el envejecimiento es una pérdida lenta y logarítmica de capacitancia con el tiempo, más pronunciada en las primeras horas tras enfriarse del soldado, y se reinicia cada vez que la pieza se vuelve a calentar. La Clase I (C0G) no muestra nada de este comportamiento de polarización DC y prácticamente no envejece. La regla práctica: nunca confíes en el valor impreso de una pieza de Clase II — consulta las curvas de polarización DC y de temperatura del fabricante a tu tensión y temperatura reales.",
+        },
+      },
+    ],
+    selectionIntro: {
+      en: "These are the parameters engineers evaluate when choosing an MLCC. After the capacitance value, the dielectric class and the voltage derating decide how much capacitance you actually keep in the circuit.",
+      es: "Estos son los parámetros que los ingenieros evalúan al elegir un MLCC. Después del valor de capacitancia, la clase de dieléctrico y el margen de tensión deciden cuánta capacitancia conservas realmente en el circuito.",
+    },
+    selection: [
+      { name: { en: "Capacitance & tolerance", es: "Capacitancia y tolerancia" }, why: { en: "The nominal value and its tolerance code (e.g. K = 10 percent). Treat it as a starting point, not the in-circuit value — the dielectric class determines how much of it survives DC bias and temperature.", es: "El valor nominal y su código de tolerancia (p. ej. K = 10 por ciento). Trátalo como punto de partida, no como el valor en circuito — la clase de dieléctrico determina cuánto sobrevive a la polarización DC y la temperatura." } },
+      { name: { en: "Dielectric / temperature characteristic", es: "Dieléctrico / característica de temperatura" }, why: { en: "C0G/NP0 for stability (timing, filters), X7R/X5R for density (decoupling, bulk), Y5V only where stability does not matter. This is the single most important choice after the value.", es: "C0G/NP0 para estabilidad (temporización, filtros), X7R/X5R para densidad (desacoplo, reserva), Y5V solo donde la estabilidad no importa. Es la decisión más importante después del valor." } },
+      { name: { en: "Rated voltage & DC-bias derating", es: "Tensión nominal y margen de polarización DC" }, why: { en: "The maximum continuous DC voltage — but for Class II the capacitance falls as the working voltage approaches the rating, so choose a rated voltage well above the working voltage (often two times or more) to keep usable capacitance. Confirm against the DC-bias curve, not the nameplate.", es: "La tensión DC continua máxima — pero en Clase II la capacitancia cae al acercarse la tensión de trabajo a la nominal, así que elige una tensión nominal bastante por encima de la de trabajo (a menudo el doble o más) para conservar capacitancia útil. Confírmalo con la curva de polarización DC, no con la placa." } },
+      { name: { en: "Case size", es: "Tamaño de encapsulado" }, why: { en: "EIA/metric codes such as 0402, 0603, 0805. For a given value, a larger case usually gives better DC-bias behavior and higher voltage rating, but costs board area and raises flex-crack risk.", es: "Códigos EIA/métricos como 0402, 0603, 0805. Para un mismo valor, un encapsulado mayor suele dar mejor comportamiento de polarización DC y mayor tensión nominal, pero cuesta área de placa y aumenta el riesgo de grietas por flexión." } },
+      { name: { en: "Aging", es: "Envejecimiento" }, why: { en: "Class II capacitance decreases logarithmically over time (a percentage per decade of hours) and resets when the part is reheated. For long-life or precision designs, budget for the aged value, not the fresh one.", es: "La capacitancia de Clase II disminuye logarítmicamente con el tiempo (un porcentaje por década de horas) y se reinicia al recalentar la pieza. Para diseños de larga vida o de precisión, presupuesta el valor envejecido, no el recién fabricado." } },
+      { name: { en: "ESR, ESL & self-resonance", es: "ESR, ESL y autorresonancia" }, why: { en: "MLCCs have very low series resistance and inductance, which is why they excel at high-frequency decoupling. The self-resonant frequency set by ESL marks the top of the useful band — above it the part looks inductive.", es: "Los MLCC tienen resistencia e inductancia en serie muy bajas, por lo que destacan en el desacoplo de alta frecuencia. La frecuencia de autorresonancia fijada por la ESL marca el tope de la banda útil — por encima, la pieza se comporta como inductancia." } },
+      { name: { en: "Mechanical robustness (flex cracking)", es: "Robustez mecánica (grietas por flexión)" }, why: { en: "Ceramic is strong in compression but weak in tension, so board bending, depanelization, and thermal shock can crack an MLCC and short or open it. Keep large cases away from board edges and mounting holes, and use soft-termination parts in high-stress locations.", es: "El cerámico es fuerte en compresión pero débil en tracción, así que la flexión de la placa, el despanelado y el choque térmico pueden agrietar un MLCC y provocar un corto o un circuito abierto. Mantén los encapsulados grandes lejos de bordes y orificios de montaje, y usa piezas de terminación blanda en zonas de alto estrés." } },
+      { name: { en: "Package height & mounting", es: "Altura y montaje" }, why: { en: "Profile height and the termination style affect fit under shields, assembly yield, and susceptibility to board flex; they often decide between two otherwise equivalent parts.", es: "La altura de perfil y el estilo de terminación afectan el ajuste bajo blindajes, el rendimiento de ensamblaje y la susceptibilidad a la flexión de placa; a menudo deciden entre dos piezas por lo demás equivalentes." } },
+    ],
+    selectionNote: {
+      en: "No single number defines an MLCC — and the printed capacitance least of all. The DC bias characteristic, the temperature coefficient, and aging decide how much capacitance you actually keep, while case size and termination decide mechanical reliability. Always confirm the dielectric class and the DC-bias and temperature curves against the manufacturer datasheet at your operating conditions.",
+      es: "Ningún número por sí solo define un MLCC — y la capacitancia impresa menos que ninguno. La característica de polarización DC, el coeficiente de temperatura y el envejecimiento deciden cuánta capacitancia conservas realmente, mientras que el tamaño de encapsulado y la terminación deciden la fiabilidad mecánica. Confirma siempre la clase de dieléctrico y las curvas de polarización DC y de temperatura con la hoja de datos del fabricante en tus condiciones de operación.",
+    },
+    applications: [
+      { en: "Decoupling & bypass — stabilizing the supply at digital ICs", es: "Desacoplo y bypass — estabilizar la alimentación en circuitos digitales" },
+      { en: "High-frequency filtering — low ESR/ESL makes MLCCs effective at RF", es: "Filtrado de alta frecuencia — baja ESR/ESL hace eficaces a los MLCC en RF" },
+      { en: "Bulk & reservoir capacitance — Class II for energy storage in a small size", es: "Capacitancia de reserva — Clase II para almacenar energía en poco espacio" },
+      { en: "Timing & resonant circuits — C0G/NP0 where stability is essential", es: "Circuitos de temporización y resonantes — C0G/NP0 donde la estabilidad es esencial" },
+      { en: "DC blocking & coupling — passing signal while blocking DC", es: "Bloqueo y acoplo de DC — dejar pasar la señal bloqueando la DC" },
+      { en: "Snubbers & filters in power supplies", es: "Snubbers y filtros en fuentes de alimentación" },
+    ],
+    discovery: {
+      en: "The component records linked below are curated demonstration data with provenance on every value — they are not live inventory, pricing, or supplier offers. Use them to see how the category connects to specific parts; confirm all specifications against the manufacturer datasheet before designing in a part.",
+      es: "Los registros de componentes enlazados abajo son datos de demostración curados con procedencia en cada valor — no son inventario en vivo, precios ni ofertas de proveedores. Úsalos para ver cómo la categoría se conecta con piezas específicas; confirma todas las especificaciones con la hoja de datos del fabricante antes de diseñar con una pieza.",
+    },
+    relatedComponents: ["grm188r71c104ka01d"],
+    relatedGuides: ["what-is-an-mlcc"],
+    sourcingNote: {
+      en: "Need to source MLCCs? Submit a sourcing request and we route qualified requests to suppliers. Semiconductores.net is a discovery and sourcing intermediary — it does not hold inventory or sell components directly.",
+      es: "¿Necesitas abastecer MLCCs? Envía una solicitud de abastecimiento y dirigimos las solicitudes calificadas a proveedores. Semiconductores.net es un intermediario de descubrimiento y abastecimiento — no mantiene inventario ni vende componentes directamente.",
+    },
+    sources: [
+      { label: "DC Bias Characteristic of Ceramic Capacitors (MLCC FAQ)", publisher: "Murata", url: "https://www.murata.com/en-us/support/faqs/products/capacitor/mlcc/char/0005", type: "Application note" },
+      { label: "Here's What Makes MLCC Dielectrics Different (C0G, X7R, X5R, U2J)", publisher: "KEMET", url: "https://www.kemet.com/en/us/technical-resources/heres-what-makes-mlcc-dielectrics-different.html", type: "Design reference" },
+      { label: "What is MLCC aging? (Capacitor aging characteristics FAQ)", publisher: "TDK", url: "https://product.tdk.com/en/contact/faq/capacitors-0043.html", type: "Application note" },
+      { label: "Flex Crack Countermeasures in MLCCs", publisher: "TDK", url: "https://product.tdk.com/en/products/solutionguide/mlcc_flex-crack.html", type: "Application note" },
+      { label: "The Art of Electronics, 3rd ed., Ch. 1 (passive components)", publisher: "Horowitz & Hill, Cambridge University Press", url: "https://artofelectronics.net/", type: "Textbook" },
+    ],
+    publishedAt: "2026-11-29",
+    lastReviewedAt: "2026-11-29",
+  },
 ];
 
 export function getHubBySlug(slug: string, locale: Locale): CategoryHub | undefined {

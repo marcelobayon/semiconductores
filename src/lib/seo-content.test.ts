@@ -163,6 +163,47 @@ describe("MOSFET guide", () => {
   });
 });
 
+describe("MLCC category hub", () => {
+  const m = categoryHubs.find((h) => h.key === "mlcc")!;
+
+  it("exists beside the catalog capacitors listing (hub-beside-listing pattern)", () => {
+    expect(m).toBeTruthy();
+    expect(m.slug.en).toBe("mlcc");
+    expect(m.slug.es).toBe("mlcc");
+    expect(m.catalogCategorySlug).toBe("capacitors");
+    // the hub owns /categories/mlcc; the catalog keeps /categories/capacitors
+    expect(getHubBySlug("mlcc", "en")?.key).toBe("mlcc");
+    expect(getHubBySlug("mlcc", "es")?.key).toBe("mlcc");
+    expect(getHubBySlug("capacitors", "en")).toBeUndefined();
+  });
+
+  it("warns that real capacitance drops under DC bias (the MLCC gotcha)", () => {
+    expect(m.selectionNote.en.toLowerCase()).toContain("dc bias");
+    expect(m.selectionNote.es.toLowerCase()).toContain("polarización dc");
+    const biasParam = m.selection.find((p) => p.name.en.toLowerCase().includes("dc-bias"));
+    expect(biasParam, "a DC-bias derating selection parameter").toBeTruthy();
+    expect(biasParam!.why.en.toLowerCase()).toContain("nameplate");
+  });
+
+  it("links to the Murata X7R demonstration part and the MLCC guide", () => {
+    expect(m.relatedComponents).toContain("grm188r71c104ka01d");
+    expect(getPart("grm188r71c104ka01d")).toBeTruthy();
+    expect(getGuide("what-is-an-mlcc")).toBeTruthy();
+  });
+});
+
+describe("MLCC guide", () => {
+  const g = getGuide("what-is-an-mlcc")!;
+  it("resolves by both slugs, is bilingual, and explains DC bias", () => {
+    expect(g.esSlug).toBe("que-es-un-mlcc");
+    expect(getGuide("que-es-un-mlcc")?.slug).toBe("what-is-an-mlcc");
+    for (const l of L) for (const s of g.sections) expect(s.body[l].length).toBeGreaterThan(40);
+    expect(g.relatedHubKey).toBe("mlcc");
+    const biasSection = g.sections.find((s) => s.heading.en.toLowerCase().includes("dc bias"));
+    expect(biasSection, "a DC bias section").toBeTruthy();
+  });
+});
+
 describe("all category hubs — generic invariants (covers future hubs)", () => {
   it("every hub is bilingual-complete, cited, and links only to existing parts/guides", () => {
     expect(categoryHubs.length).toBeGreaterThanOrEqual(2);
