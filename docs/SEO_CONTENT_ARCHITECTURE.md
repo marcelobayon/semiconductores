@@ -54,6 +54,17 @@ the English hub slug does not resolve under `/es`.
    `src/lib/seo-content.test.ts` show the invariants to keep (bilingual
    completeness, links resolve, hreflang correctness).
 
+Two hub/category relationships are supported:
+
+- **Hub beside a catalog category** (op-amps): the hub slug differs from the
+  catalog slug (`operational-amplifiers` vs `amplifiers`). Both pages exist and
+  cross-link; the hub's "browse all parts" points to the catalog listing.
+- **Hub replaces a catalog category** (MOSFETs): the hub slug equals the catalog
+  slug (`mosfets`). The hub takes precedence at `/categories/mosfets`,
+  `generateStaticParams` and the sitemap dedupe the shared slug, and the
+  self-referential "browse all" link is suppressed automatically. The hub lists
+  the category's parts directly via `relatedComponents`.
+
 ## Analytics (decision)
 
 The site uses **GA4-direct** (gtag.js + Consent Mode v2 + a versioned

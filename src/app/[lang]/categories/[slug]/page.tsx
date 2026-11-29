@@ -9,10 +9,16 @@ import CategoryHubView from "@/components/CategoryHubView";
 
 export function generateStaticParams() {
   const out: { lang: string; slug: string }[] = [];
-  // Editorial hubs (localized slugs).
-  for (const p of hubParams(locales)) out.push({ lang: p.lang, slug: p.slug });
-  // Catalog category listings (shared slug).
-  for (const lang of locales) for (const c of categories()) out.push({ lang, slug: c.slug });
+  const seen = new Set<string>();
+  const add = (lang: string, slug: string) => {
+    const k = `${lang}:${slug}`;
+    if (!seen.has(k)) { seen.add(k); out.push({ lang, slug }); }
+  };
+  // Editorial hubs (localized slugs) take precedence over a catalog category
+  // with the same slug (e.g. the MOSFET hub owns /categories/mosfets).
+  for (const p of hubParams(locales)) add(p.lang, p.slug);
+  // Catalog category listings (shared slug), skipping any a hub already owns.
+  for (const lang of locales) for (const c of categories()) add(lang, c.slug);
   return out;
 }
 

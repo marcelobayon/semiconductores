@@ -92,7 +92,7 @@ export default function CategoryHubView({ hub, locale }: { hub: CategoryHub; loc
           );
         })}
       </div>
-      {hub.catalogCategorySlug ? (
+      {hub.catalogCategorySlug && hub.catalogCategorySlug !== hub.slug[locale] ? (
         <p style={{ marginTop: 12 }}>
           <Link className="rlink" href={`/${locale}/categories/${hub.catalogCategorySlug}`}>{t.browseAll} →</Link>
         </p>
