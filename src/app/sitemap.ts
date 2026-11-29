@@ -37,8 +37,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const g of guides) pages.push(Object.fromEntries(locales.map((l) => [l, `/guides/${guideSlug(g, l)}`])));
   for (const h of categoryHubs) pages.push(Object.fromEntries(locales.map((l) => [l, `/categories/${h.slug[l]}`])));
 
+  // Dedupe (a hub may share its slug with a catalog category — one URL only).
+  const seenPage = new Set<string>();
+  const uniquePages = pages.filter((p) => {
+    const k = JSON.stringify(p);
+    if (seenPage.has(k)) return false;
+    seenPage.add(k);
+    return true;
+  });
+
   const out: MetadataRoute.Sitemap = [];
-  for (const page of pages) {
+  for (const page of uniquePages) {
     const languages = Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${page[l]}`]));
     for (const l of locales) {
       out.push({ url: `${siteUrl}/${l}${page[l]}`, lastModified: now, alternates: { languages } });

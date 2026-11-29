@@ -132,3 +132,50 @@ describe("commercial honesty", () => {
     expect(blob).not.toContain("distribuidores verificados");
   });
 });
+
+describe("MOSFET category hub", () => {
+  const m = categoryHubs.find((h) => h.key === "mosfets")!;
+
+  it("exists and owns the catalog category slug (hub replaces the thin listing)", () => {
+    expect(m).toBeTruthy();
+    expect(m.slug.en).toBe("mosfets");
+    expect(m.catalogCategorySlug).toBe("mosfets");
+    // hub takes precedence at /categories/mosfets
+    expect(getHubBySlug("mosfets", "en")?.key).toBe("mosfets");
+    expect(getHubBySlug("mosfets", "es")?.key).toBe("mosfets");
+  });
+
+  it("warns against selecting a switch on gate threshold voltage alone", () => {
+    expect(m.selectionNote.en.toLowerCase()).toContain("gate threshold voltage");
+    expect(m.selectionNote.es.toLowerCase()).toContain("umbral de puerta");
+    const thresholdParam = m.selection.find((p) => p.name.en.includes("V_GS(th)"));
+    expect(thresholdParam?.why.en.toLowerCase()).toContain("not the voltage needed to fully turn it on");
+  });
+});
+
+describe("MOSFET guide", () => {
+  const g = getGuide("what-is-a-mosfet")!;
+  it("resolves by both slugs and is bilingual throughout", () => {
+    expect(g.esSlug).toBe("que-es-un-mosfet");
+    expect(getGuide("que-es-un-mosfet")?.slug).toBe("what-is-a-mosfet");
+    for (const l of L) for (const s of g.sections) expect(s.body[l].length).toBeGreaterThan(40);
+    expect(g.relatedHubKey).toBe("mosfets");
+  });
+});
+
+describe("all category hubs — generic invariants (covers future hubs)", () => {
+  it("every hub is bilingual-complete, cited, and links only to existing parts/guides", () => {
+    expect(categoryHubs.length).toBeGreaterThanOrEqual(2);
+    for (const h of categoryHubs) {
+      for (const l of L) {
+        expect(h.title[l].length, `${h.key} title ${l}`).toBeGreaterThan(8);
+        expect(h.intro[l].length, `${h.key} intro ${l}`).toBeGreaterThan(30);
+      }
+      expect(h.title.en, `${h.key} not a copy`).not.toBe(h.title.es);
+      expect(h.sources.length, `${h.key} sources`).toBeGreaterThanOrEqual(3);
+      for (const src of h.sources) expect(src.url).toMatch(/^https:\/\//);
+      for (const s of h.relatedComponents) expect(getPart(s), `${h.key} -> ${s}`).toBeTruthy();
+      for (const s of h.relatedGuides) expect(getGuide(s), `${h.key} -> ${s}`).toBeTruthy();
+    }
+  });
+});

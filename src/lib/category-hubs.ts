@@ -202,6 +202,91 @@ export const categoryHubs: CategoryHub[] = [
     publishedAt: "2026-11-28",
     lastReviewedAt: "2026-11-28",
   },
+  {
+    key: "mosfets",
+    slug: { en: "mosfets", es: "mosfets" },
+    catalogCategorySlug: "mosfets",
+    title: {
+      en: "MOSFETs — Selection Guide & Components",
+      es: "MOSFETs — Guía de Selección y Componentes",
+    },
+    description: {
+      en: "What a MOSFET is, enhancement vs depletion and N- vs P-channel, switching and power uses, the parameters that matter (V_DS, I_D, R_DS(on), gate charge, V_GS(th)), and MOSFET components you can look up and source.",
+      es: "Qué es un MOSFET, enriquecimiento frente a empobrecimiento y canal N frente a canal P, usos en conmutación y potencia, los parámetros que importan (V_DS, I_D, R_DS(on), carga de puerta, V_GS(th)) y componentes MOSFET que puedes consultar y abastecer.",
+    },
+    h1: { en: "MOSFETs", es: "MOSFETs" },
+    intro: {
+      en: "A MOSFET (metal-oxide-semiconductor field-effect transistor) is a voltage-controlled switch and amplifier — the dominant device for power switching, motor control, and logic. A small gate voltage controls a much larger drain current while drawing almost no steady gate current. This hub explains how MOSFETs work, the parameters that decide which one to use, and links to MOSFET components, a cross-reference tool, and a sourcing request.",
+      es: "Un MOSFET (transistor de efecto de campo de metal-óxido-semiconductor) es un interruptor y amplificador controlado por voltaje — el dispositivo dominante para conmutación de potencia, control de motores y lógica. Un pequeño voltaje de puerta controla una corriente de drenaje mucho mayor sin apenas consumir corriente de puerta en estado estable. Este centro explica cómo funcionan los MOSFET, los parámetros que deciden cuál usar, y enlaza a componentes MOSFET, una herramienta de referencia cruzada y una solicitud de abastecimiento.",
+    },
+    overview: [
+      {
+        heading: { en: "What a MOSFET is", es: "Qué es un MOSFET" },
+        body: {
+          en: "A MOSFET has three terminals — gate, drain, and source. The gate-to-source voltage (V_GS) controls how strongly the channel between drain and source conducts. Because the gate is insulated by a thin oxide, it draws essentially no steady current, so the device is controlled by voltage rather than current. That makes MOSFETs efficient, fast switches and the default power-switching device in modern electronics.",
+          es: "Un MOSFET tiene tres terminales — puerta, drenaje y fuente. El voltaje de puerta a fuente (V_GS) controla con qué intensidad conduce el canal entre drenaje y fuente. Como la puerta está aislada por un óxido delgado, prácticamente no consume corriente en estado estable, así que el dispositivo se controla por voltaje y no por corriente. Eso hace de los MOSFET interruptores eficientes y rápidos, y el dispositivo de conmutación de potencia por defecto en la electrónica moderna.",
+        },
+      },
+      {
+        heading: { en: "Enhancement versus depletion mode", es: "Modo de enriquecimiento frente a empobrecimiento" },
+        body: {
+          en: "Enhancement-mode MOSFETs are off with zero gate-source voltage and turn on as V_GS rises past the threshold — by far the most common type, used in nearly all switching. Depletion-mode MOSFETs conduct at zero V_GS and are turned off by reverse gate bias; they are comparatively rare. If a datasheet does not say otherwise, assume enhancement mode.",
+          es: "Los MOSFET de enriquecimiento están apagados con voltaje puerta-fuente cero y se encienden cuando V_GS supera el umbral — con mucho el tipo más común, usado en casi toda la conmutación. Los MOSFET de empobrecimiento conducen con V_GS cero y se apagan con polarización inversa de puerta; son comparativamente raros. Si una hoja de datos no dice lo contrario, supón modo de enriquecimiento.",
+        },
+      },
+      {
+        heading: { en: "N-channel versus P-channel", es: "Canal N frente a canal P" },
+        body: {
+          en: "N-channel MOSFETs conduct when the gate is driven positive relative to the source; they have lower on-resistance for a given die size and are preferred for efficiency, usually placed on the low side (source to ground). P-channel MOSFETs turn on when the gate is pulled below the source and simplify high-side switching, at the cost of higher on-resistance. Many designs use an N-channel device with a gate driver instead of a P-channel part.",
+          es: "Los MOSFET de canal N conducen cuando la puerta se lleva a un valor positivo respecto a la fuente; tienen menor resistencia de encendido para un mismo tamaño de pastilla y se prefieren por eficiencia, normalmente en el lado bajo (fuente a tierra). Los MOSFET de canal P se encienden cuando la puerta se lleva por debajo de la fuente y simplifican la conmutación del lado alto, a costa de una mayor resistencia de encendido. Muchos diseños usan un dispositivo de canal N con un controlador de puerta en lugar de una pieza de canal P.",
+        },
+      },
+    ],
+    selectionIntro: {
+      en: "These are the parameters engineers evaluate when choosing a MOSFET. For switching, the gate-drive conditions matter as much as the raw numbers.",
+      es: "Estos son los parámetros que los ingenieros evalúan al elegir un MOSFET. En conmutación, las condiciones de excitación de puerta importan tanto como los números por sí solos.",
+    },
+    selection: [
+      { name: { en: "Drain-source voltage (V_DS)", es: "Voltaje drenaje-fuente (V_DS)" }, why: { en: "The maximum voltage the device can block between drain and source. Choose a rating with margin above your bus voltage, including switching spikes.", es: "El voltaje máximo que el dispositivo puede bloquear entre drenaje y fuente. Elige un valor nominal con margen sobre tu voltaje de bus, incluyendo los picos de conmutación." } },
+      { name: { en: "Continuous drain current (I_D)", es: "Corriente continua de drenaje (I_D)" }, why: { en: "The maximum continuous current, specified at a case temperature. The usable current in your design is almost always lower, set by thermal limits — treat the datasheet number as a ceiling, not an operating point.", es: "La corriente continua máxima, especificada a una temperatura de encapsulado. La corriente utilizable en tu diseño casi siempre es menor, limitada por la temperatura — trata el número de la hoja de datos como un techo, no como un punto de operación." } },
+      { name: { en: "On-resistance (R_DS(on))", es: "Resistencia de encendido (R_DS(on))" }, why: { en: "The drain-source resistance when fully on, specified at a given V_GS. It sets conduction loss (I squared times R_DS(on)) and therefore efficiency and heat. Always read it at the gate voltage you will actually apply.", es: "La resistencia drenaje-fuente cuando está totalmente encendido, especificada a un V_GS dado. Fija la pérdida de conducción (I al cuadrado por R_DS(on)) y, por tanto, la eficiencia y el calor. Léela siempre al voltaje de puerta que realmente vas a aplicar." } },
+      { name: { en: "Gate charge (Q_g)", es: "Carga de puerta (Q_g)" }, why: { en: "The charge needed to switch the gate. It sets switching speed and gate-driver current and dominates switching loss at high frequency. Lower R_DS(on) parts usually have higher gate charge — a trade-off.", es: "La carga necesaria para conmutar la puerta. Fija la velocidad de conmutación y la corriente del controlador de puerta, y domina la pérdida de conmutación a alta frecuencia. Las piezas con menor R_DS(on) suelen tener mayor carga de puerta — un compromiso." } },
+      { name: { en: "Gate threshold voltage (V_GS(th))", es: "Voltaje de umbral de puerta (V_GS(th))" }, why: { en: "The gate-source voltage at which the device just begins to conduct a tiny current — NOT the voltage needed to fully turn it on. For switching you drive V_GS well above threshold; a logic-level MOSFET is specified fully on at 4.5–5 V, while a standard part may need 10 V. Never select a switch on V_GS(th) alone — size it by R_DS(on) at your actual gate voltage.", es: "El voltaje puerta-fuente al que el dispositivo apenas empieza a conducir una corriente mínima — NO el voltaje necesario para encenderlo del todo. Para conmutar, se excita V_GS bastante por encima del umbral; un MOSFET de nivel lógico se especifica totalmente encendido a 4,5–5 V, mientras que una pieza estándar puede necesitar 10 V. Nunca elijas un interruptor solo por V_GS(th) — dimensiónalo por R_DS(on) a tu voltaje de puerta real." } },
+      { name: { en: "Power dissipation & thermal", es: "Disipación de potencia y térmica" }, why: { en: "Conduction and switching losses become heat. Thermal resistance and the package set how much power the device can dissipate before exceeding its maximum junction temperature; most real current limits are thermal.", es: "Las pérdidas de conducción y conmutación se convierten en calor. La resistencia térmica y el encapsulado definen cuánta potencia puede disipar el dispositivo antes de superar su temperatura de unión máxima; la mayoría de los límites reales de corriente son térmicos." } },
+      { name: { en: "Package", es: "Encapsulado" }, why: { en: "Through-hole (e.g. TO-220) or surface-mount; the package determines assembly, current capability, and how heat leaves the die.", es: "De orificio pasante (p. ej. TO-220) o de montaje superficial; el encapsulado determina el ensamblaje, la capacidad de corriente y cómo sale el calor de la pastilla." } },
+    ],
+    selectionNote: {
+      en: "No single parameter decides suitability — and gate threshold voltage in particular does not. A switching design is defined by V_DS margin, R_DS(on) at the available gate drive, gate charge at the switching frequency, and the thermal path. Always confirm values against the manufacturer datasheet at your operating conditions.",
+      es: "Ningún parámetro decide por sí solo la idoneidad — y el voltaje de umbral de puerta en particular no lo hace. Un diseño de conmutación se define por el margen de V_DS, la R_DS(on) a la excitación de puerta disponible, la carga de puerta a la frecuencia de conmutación y el camino térmico. Confirma siempre los valores con la hoja de datos del fabricante en tus condiciones de operación.",
+    },
+    applications: [
+      { en: "Switching power supplies (buck, boost, SMPS)", es: "Fuentes conmutadas (buck, boost, SMPS)" },
+      { en: "Motor control and H-bridges (BLDC, brushed, stepper)", es: "Control de motores y puentes H (BLDC, con escobillas, paso a paso)" },
+      { en: "Load switches and power sequencing", es: "Interruptores de carga y secuenciación de alimentación" },
+      { en: "Battery management and protection", es: "Gestión y protección de baterías" },
+      { en: "Class-D audio and PWM amplifiers", es: "Audio clase D y amplificadores PWM" },
+      { en: "Logic-driven loads — relays, solenoids, LEDs", es: "Cargas controladas por lógica — relés, solenoides, LED" },
+    ],
+    discovery: {
+      en: "The component records linked below are curated demonstration data with provenance on every value — they are not live inventory, pricing, or supplier offers. Use them to see how the category connects to specific parts; confirm all specifications against the manufacturer datasheet before designing in a part.",
+      es: "Los registros de componentes enlazados abajo son datos de demostración curados con procedencia en cada valor — no son inventario en vivo, precios ni ofertas de proveedores. Úsalos para ver cómo la categoría se conecta con piezas específicas; confirma todas las especificaciones con la hoja de datos del fabricante antes de diseñar con una pieza.",
+    },
+    relatedComponents: ["irlz44n"],
+    relatedGuides: ["what-is-a-mosfet"],
+    sourcingNote: {
+      en: "Need to source MOSFETs? Submit a sourcing request and we route qualified requests to suppliers. Semiconductores.net is a discovery and sourcing intermediary — it does not hold inventory or sell components directly.",
+      es: "¿Necesitas abastecer MOSFETs? Envía una solicitud de abastecimiento y dirigimos las solicitudes calificadas a proveedores. Semiconductores.net es un intermediario de descubrimiento y abastecimiento — no mantiene inventario ni vende componentes directamente.",
+    },
+    sources: [
+      { label: "AN-558: Introduction to Power MOSFETs and Their Applications (SNVA008)", publisher: "Texas Instruments", url: "https://www.ti.com/lit/pdf/snva008", type: "Application note" },
+      { label: "AN-9010: MOSFET Basics", publisher: "onsemi", url: "https://www.onsemi.com/pub/Collateral/AN-9010.pdf", type: "Application note" },
+      { label: "AN605: Power MOSFET Basics — Understanding MOSFET Characteristics", publisher: "Vishay Siliconix", url: "https://www.vishay.com/docs/71933/71933.pdf", type: "Application note" },
+      { label: "IRLZ44N datasheet", publisher: "Infineon", url: "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44npbf-datasheet-en.pdf", type: "Datasheet" },
+      { label: "The Art of Electronics, 3rd ed., Ch. 3", publisher: "Horowitz & Hill, Cambridge University Press", url: "https://artofelectronics.net/", type: "Textbook" },
+    ],
+    publishedAt: "2026-11-28",
+    lastReviewedAt: "2026-11-28",
+  },
 ];
 
 export function getHubBySlug(slug: string, locale: Locale): CategoryHub | undefined {
